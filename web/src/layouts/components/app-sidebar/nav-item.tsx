@@ -184,7 +184,16 @@ export function CollapsibleNavGroup({
                       isChildActive && 'bg-bg-card text-text-primary',
                     )}
                   >
-                    {ChildIcon && <ChildIcon className="size-4 shrink-0" />}
+                    {ChildIcon ? (
+                      <ChildIcon className="size-4 shrink-0" />
+                    ) : (
+                      <span
+                        aria-hidden
+                        className="flex size-4 shrink-0 items-center justify-center rounded-sm bg-bg-card text-[10px] font-medium uppercase leading-none text-text-secondary"
+                      >
+                        {Array.from(t(child.labelKey).trim())[0]}
+                      </span>
+                    )}
                     <span
                       className={cn(
                         'hidden truncate',
